@@ -1163,6 +1163,14 @@ export default function App() {
                 id="modal-summary"
                 className="text-slate-300 text-sm sm:text-base leading-relaxed mb-5"
               ></p>
+              <a
+                id="modal-live-link"
+                className="hidden btn-glow px-5 py-2.5 rounded-xl text-sm font-semibold text-white inline-flex items-center gap-2 mb-6"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Live Demo &rarr;
+              </a>
               <h4
                 className="font-display font-semibold text-sm uppercase tracking-wider text-accent mb-3"
               >

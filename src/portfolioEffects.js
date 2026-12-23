@@ -6,6 +6,7 @@ export function initializePortfolio() {
         const PROJECTS = [
           {
             title: "Professional Portfolio Website",
+            liveUrl: "https://abhijeet-portfolio2026.netlify.app/",
             badge: "Featured",
             categories: ["react", "ui"],
             summary:
@@ -19,6 +20,7 @@ export function initializePortfolio() {
           },
           {
             title: "E-Commerce Shoes Website",
+            liveUrl: "https://abhicsc.github.io/shows-web-js/",
             badge: "UI & Storefront",
             categories: ["react", "ui", "fullstack"],
             summary:
@@ -32,6 +34,7 @@ export function initializePortfolio() {
           },
           {
             title: "Resume Builder Application",
+            liveUrl: "https://abhicsc.github.io/resume-build/",
             badge: "State Management",
             categories: ["react", "fullstack"],
             summary:
@@ -45,6 +48,7 @@ export function initializePortfolio() {
           },
           {
             title: "Authentication Login System",
+            liveUrl: "https://login-form-react-n.netlify.app/",
             badge: "Component Design",
             categories: ["react", "fullstack"],
             summary:
@@ -76,11 +80,18 @@ export function initializePortfolio() {
               <h3 class="font-display font-bold text-xl text-white mb-2">${proj.title}</h3>
               <p class="text-slate-400 text-sm leading-relaxed mb-5">${proj.summary}</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              ${proj.tags.map((tag) => `<span class="text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">${tag}</span>`).join("")}
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                ${proj.tags.map((tag) => `<span class="text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">${tag}</span>`).join("")}
+              </div>
+              <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-glow px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-1 interactive-target">
+                Live Demo &rarr;
+              </a>
             </div>
           `;
-            card.addEventListener("click", () => openProjectModal(idx));
+            card.addEventListener("click", (event) => {
+              if (!event.target.closest("a")) openProjectModal(idx);
+            });
             attachTiltAndSpotlight(card);
             projectsGrid.appendChild(card);
           });
@@ -94,6 +105,9 @@ export function initializePortfolio() {
           document.getElementById("modal-badge").textContent = proj.badge;
           document.getElementById("modal-title").textContent = proj.title;
           document.getElementById("modal-summary").textContent = proj.summary;
+          const modalLiveLink = document.getElementById("modal-live-link");
+          modalLiveLink.href = proj.liveUrl;
+          modalLiveLink.classList.remove("hidden");
           document.getElementById("modal-highlights").innerHTML = proj.highlights
             .map(
               (h) =>
